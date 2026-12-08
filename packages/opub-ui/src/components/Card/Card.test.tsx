@@ -3,7 +3,16 @@ import '@testing-library/jest-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { Color } from '../../types/icon';
-import Card from './Card';
+import { Tooltip } from '../Tooltip';
+import Card, { CardProps } from './Card';
+
+function renderCard(props: CardProps) {
+  return render(
+    <Tooltip.Provider>
+      <Card {...props} />
+    </Tooltip.Provider>
+  );
+}
 
 describe('Card Component', () => {
   const mockProps = {
@@ -18,7 +27,7 @@ describe('Card Component', () => {
   };
 
   test('renders correctly with given props', () => {
-    render(<Card {...mockProps} />);
+    renderCard(mockProps);
 
     expect(screen.getByText('Sample Title')).toBeInTheDocument();
 
@@ -26,7 +35,7 @@ describe('Card Component', () => {
   });
 
   test('truncates description and toggles see more/see less', () => {
-    render(<Card {...mockProps} />);
+    renderCard(mockProps);
 
     expect(
       screen.getByText(
@@ -47,5 +56,51 @@ describe('Card Component', () => {
         /This is a sample description that exceeds 100 characters/i
       )
     ).toBeInTheDocument();
+  });
+
+  describe('footer logo alt text', () => {
+    test('names footer chips by their tooltip', () => {
+      renderCard({
+        ...mockProps,
+        leftFooterChips: [
+          { icon: '/health.svg', label: 'Sectors', tooltip: 'Health' },
+        ],
+        rightFooterChips: [
+          {
+            icon: '/cdl.png',
+            label: 'Published by',
+            tooltip: 'CivicDataLab',
+          },
+        ],
+      });
+
+      expect(screen.getByRole('img', { name: 'Health' })).toBeInTheDocument();
+      expect(
+        screen.getByRole('img', { name: 'CivicDataLab' })
+      ).toBeInTheDocument();
+      expect(screen.queryByRole('img', { name: 'Logo' })).toBeNull();
+    });
+
+    test('falls back to the label when there is no tooltip', () => {
+      renderCard({
+        ...mockProps,
+        leftFooterChips: [{ icon: '/sector.svg', label: 'Sectors' }],
+      });
+
+      expect(screen.getByRole('img', { name: 'Sectors' })).toBeInTheDocument();
+    });
+
+    test('names collapsed and expanded footerContent logos', () => {
+      const footerContent = [
+        { icon: '/health.svg', label: 'Sectors', tooltip: 'Health' },
+      ];
+
+      const { unmount } = renderCard({ ...mockProps, footerContent });
+      expect(screen.getByRole('img', { name: 'Health' })).toBeInTheDocument();
+      unmount();
+
+      renderCard({ ...mockProps, variation: 'expanded', footerContent });
+      expect(screen.getByRole('img', { name: 'Health' })).toBeInTheDocument();
+    });
   });
 });

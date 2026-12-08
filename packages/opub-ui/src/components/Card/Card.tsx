@@ -37,7 +37,9 @@ interface MetadataContent {
 /** Footer logos with optional tooltip text. */
 interface FooterInfo {
   icon: string;
+  /** Category of the logo, e.g. "Sectors". Used as the image's alt text when `tooltip` is not set. */
   label: string;
+  /** Name the logo shows, e.g. the sector or publisher name. Used as the image's alt text. */
   tooltip?: string;
 }
 
@@ -369,7 +371,7 @@ const CardDesign: React.FC<CardProps> = ({
                     >
                       <img
                         src={item.icon}
-                        alt="Logo"
+                        alt={item.tooltip || item.label}
                         className="h-7 w-7 object-contain p-[2px]"
                       />
                     </div>
@@ -385,7 +387,7 @@ const CardDesign: React.FC<CardProps> = ({
                             >
                               <img
                                 src={item.icon}
-                                alt={item.label || 'Logo'}
+                                alt=""
                                 className="h-5 w-5 rounded-6 border-1 border-solid border-baseGraySlateSolid8 object-contain p-[1px]"
                               />
                               <Text variant="bodySm">
@@ -420,7 +422,7 @@ const CardDesign: React.FC<CardProps> = ({
                       <img
                         title={item.tooltip}
                         src={item.icon}
-                        alt="Logo"
+                        alt={item.tooltip || item.label}
                         className={`h-9 w-9 rounded-6 border-1 border-solid border-baseGraySlateSolid8 ${
                           isLastItem ? 'object-contain p-[2px]' : 'p-2'
                         }`}
@@ -448,7 +450,7 @@ const CardDesign: React.FC<CardProps> = ({
                     >
                       <img
                         src={item.icon}
-                        alt="Logo"
+                        alt={item.tooltip || item.label}
                         className="h-7 w-7 object-contain p-[2px]"
                       />
                     </div>
@@ -464,7 +466,7 @@ const CardDesign: React.FC<CardProps> = ({
                             >
                               <img
                                 src={item.icon}
-                                alt={item.label || 'Logo'}
+                                alt=""
                                 className="h-5 w-5 rounded-6 border-1 border-solid border-baseGraySlateSolid8 object-contain p-[1px]"
                               />
                               <Text variant="bodySm">
@@ -496,7 +498,7 @@ const CardDesign: React.FC<CardProps> = ({
                     >
                       <img
                         src={item.icon}
-                        alt="Logo"
+                        alt={item.tooltip || item.label}
                         className="h-7 w-7 object-contain p-[2px]"
                       />
                     </div>
@@ -512,7 +514,7 @@ const CardDesign: React.FC<CardProps> = ({
                             >
                               <img
                                 src={item.icon}
-                                alt={item.label || 'Logo'}
+                                alt=""
                                 className="h-5 w-5 rounded-6 border-1 border-solid border-baseGraySlateSolid8 object-contain p-[1px]"
                               />
                               <Text variant="bodySm">
