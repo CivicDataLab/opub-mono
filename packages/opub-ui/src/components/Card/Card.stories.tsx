@@ -68,44 +68,54 @@ Default.args = {
     {
       icon: 'https://cdn-icons-png.flaticon.com/512/9286/9286057.png',
       label: 'Sectors',
+      tooltip: 'Health',
     },
     {
       icon: 'https://cdn-icons-png.flaticon.com/512/9286/9286057.png',
       label: 'Sectors',
+      tooltip: 'Education',
     },
     {
       icon: 'https://cdn-icons-png.flaticon.com/512/9286/9286057.png',
       label: 'Sectors',
+      tooltip: 'Climate Action',
     },
     {
       icon: 'https://cdn-icons-png.flaticon.com/512/9286/9286057.png',
       label: 'Sectors',
+      tooltip: 'Agriculture',
     },
   ],
   rightFooterChips: [
     {
       icon: 'https://civicdatalab.in/cdl_logo.png',
       label: 'Published by',
+      tooltip: 'CivicDataLab',
     },
     {
       icon: 'https://civicdatalab.in/cdl_logo.png',
       label: 'Published by',
+      tooltip: 'CivicDataLab',
     },
     {
       icon: 'https://civicdatalab.in/cdl_logo.png',
       label: 'Published by',
+      tooltip: 'CivicDataLab',
     },
     {
       icon: 'https://civicdatalab.in/cdl_logo.png',
       label: 'Published by',
+      tooltip: 'CivicDataLab',
     },
     {
       icon: 'https://civicdatalab.in/cdl_logo.png',
       label: 'Published by',
+      tooltip: 'CivicDataLab',
     },
     {
       icon: 'https://civicdatalab.in/cdl_logo.png',
       label: 'Published by',
+      tooltip: 'CivicDataLab',
     },
   ],
 };
